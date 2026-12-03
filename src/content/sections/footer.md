@@ -12,5 +12,5 @@ legal:
     href: /consent/
 credit:
   text: Сайт сделан с помощью VoiceIDE
-  href: https://vi.0ae.ru
+  href: https://voiceide.ru
 ---

@@ -285,7 +285,7 @@ const footerSchema = z.object({
   credit: z
     .object({
       text: z.string().min(1),
-      /** Куда ведёт плашка, например «https://vi.0ae.ru». */
+      /** Куда ведёт плашка, например «https://voiceide.ru». */
       href: z.url(),
     })
     .optional(),
