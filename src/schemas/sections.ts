@@ -42,6 +42,28 @@ const base = {
   nav: z.string().optional(),
 };
 
+/**
+ * Поздравление на первом экране.
+ *
+ * Живёт на странице круглый год, а показывается только в своём окне дат:
+ * с «starts» по «ends» включительно. Даты — строки «ГГГГ-ММ-ДД», поэтому
+ * сравниваются как календарные дни, без часовых поясов.
+ */
+const greetingSchema = z
+  .object({
+    title: z.string().min(1),
+    text: z.string().min(1),
+    sign: z.string().optional(),
+    starts: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Дата в формате ГГГГ-ММ-ДД'),
+    ends: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Дата в формате ГГГГ-ММ-ДД'),
+    /** Подпись кнопки-крестика для скринридеров. */
+    closeLabel: z.string().min(1).default('Скрыть поздравление'),
+  })
+  .refine((value) => value.ends >= value.starts, {
+    message: 'Дата окончания не может быть раньше даты начала',
+    path: ['ends'],
+  });
+
 const heroSchema = z.object({
   kind: z.literal('hero'),
   ...base,
@@ -57,6 +79,7 @@ const heroSchema = z.object({
   secondaryCta: cta.optional(),
   facts: z.array(z.string()).default([]),
   photo,
+  greeting: greetingSchema.optional(),
 });
 
 const requestsSchema = z.object({

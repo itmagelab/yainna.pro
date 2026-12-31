@@ -1,0 +1,44 @@
+---
+/**
+ * Поздравление на первом экране.
+ *
+ * Разметка приходит с сервера видимой: без JS поздравление просто остаётся.
+ * Скрипт `src/scripts/greeting.ts` показывает его только в окне дат
+ * и запоминает, что посетитель уже закрыл плашку.
+ */
+interface Props {
+  title: string;
+  text: string;
+  sign?: string;
+  starts: string;
+  ends: string;
+  closeLabel: string;
+}
+
+const { title, text, sign, starts, ends, closeLabel } = Astro.props;
+---
+
+<aside
+  class="greeting reveal"
+  aria-label={title}
+  data-greeting
+  data-greeting-start={starts}
+  data-greeting-end={ends}
+>
+  <button
+    type="button"
+    class="greeting__close"
+    aria-label={closeLabel}
+    data-greeting-close
+    data-js-only
+  >
+    <span class="relative grid h-4 w-4" aria-hidden="true">
+      <span class="absolute top-1/2 left-0 h-px w-4 -translate-y-1/2 rotate-45 bg-current"></span>
+      <span class="absolute top-1/2 left-0 h-px w-4 -translate-y-1/2 -rotate-45 bg-current"></span>
+    </span>
+  </button>
+
+  <p class="greeting__title">{title}</p>
+  <p class="greeting__text">{text}</p>
+  {sign && <p class="greeting__sign">{sign}</p>}
+</aside>

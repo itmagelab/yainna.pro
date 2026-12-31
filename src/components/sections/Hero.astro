@@ -1,4 +1,5 @@
 ---
+import Greeting from '../ui/Greeting.astro';
 import Photo from '../ui/Photo.astro';
 import Reveal from '../ui/Reveal.astro';
 import Squiggle from '../ui/Squiggle.astro';
@@ -19,6 +20,8 @@ const { data } = Astro.props;
   <div class="page">
     <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
+        {data.greeting && <Greeting {...data.greeting} />}
+
         {data.eyebrow && <p class="eyebrow reveal">{data.eyebrow}</p>}
 
         <h1 id="hero-title" class="mt-6 text-h1 reveal" style="--reveal-delay: 60ms">
@@ -89,3 +92,9 @@ const { data } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  import { initGreeting } from '../../scripts/greeting';
+
+  initGreeting();
+</script>

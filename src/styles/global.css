@@ -327,6 +327,64 @@
     text-wrap: pretty;
   }
 
+  /* --- Поздравление на первом экране ------------------------------------
+     Тёплая плашка над заголовком: clay-100 и ink-700 держат контраст
+     выше 4.5:1. Справа сверху — крестик «скрыть», он есть только с JS. */
+  .greeting {
+    position: relative;
+    margin-block-end: clamp(1.5rem, 3vw, 2rem);
+    padding: 1.15rem 1.4rem;
+    border: 1px solid color-mix(in oklab, var(--color-clay-300) 55%, transparent);
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in oklab, var(--color-clay-100) 72%, transparent);
+  }
+
+  html:not(.no-js) .greeting {
+    padding-inline-end: 3.25rem;
+  }
+
+  .greeting__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    letter-spacing: -0.02em;
+    color: var(--color-clay-700);
+  }
+
+  .greeting__text {
+    margin-block-start: 0.35rem;
+    max-inline-size: 46ch;
+    font-size: var(--text-small);
+    color: var(--color-ink-700);
+    text-wrap: pretty;
+  }
+
+  .greeting__sign {
+    margin-block-start: 0.5rem;
+    font-size: var(--text-tiny);
+    color: var(--color-ink-500);
+  }
+
+  .greeting__close {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 999px;
+    color: var(--color-ink-700);
+    transition:
+      background-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft);
+  }
+
+  .greeting__close:hover {
+    background-color: color-mix(in oklab, var(--color-clay-200) 70%, transparent);
+    color: var(--color-clay-700);
+  }
+
   /* --- Разделительная линия «фигура и фон» ------------------------------ */
 
   .rule-soft {
